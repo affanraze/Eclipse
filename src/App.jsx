@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import StarterAnimation from "./components/StarterAnimation";
@@ -12,7 +12,8 @@ import { AuthProvider } from "./context/AuthContext";
 import { CategoryProvider } from "./context/CategoryContext";
 import { ProductProvider } from "./context/ProductContext";
 
-function App() {
+function AppContent() {
+  const location = useLocation();
   const [showAnimation, setShowAnimation] = useState(() => {
     
     return !sessionStorage.getItem("animationPlayed");
@@ -23,30 +24,40 @@ function App() {
     sessionStorage.setItem("animationPlayed", "true");
   };
 
+  const isAdminPage = location.pathname === '/admin';
+
   // All routing :)
+  return (
+    <>
+      <AnimatePresence>
+        {showAnimation && (
+          <StarterAnimation key="starter" onComplete={handleAnimationComplete} />
+        )}
+      </AnimatePresence>
+
+      <div className={`min-h-screen flex flex-col ${showAnimation ? 'overflow-hidden h-screen pointer-events-none' : ''}`}>
+        <Navbar />
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/collection" element={<Collection />} />
+            <Route path="/admin" element={<Admin />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+      {!isAdminPage && <AIAgent />}
+    </>
+  );
+}
+
+function App() {
   return (
     <AuthProvider>
       <CategoryProvider>
         <ProductProvider>
           <BrowserRouter>
-            <AnimatePresence>
-              {showAnimation && (
-                <StarterAnimation key="starter" onComplete={handleAnimationComplete} />
-              )}
-            </AnimatePresence>
-
-            <div className={`min-h-screen flex flex-col ${showAnimation ? 'overflow-hidden h-screen pointer-events-none' : ''}`}>
-              <Navbar />
-              <main className="flex-grow">
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/collection" element={<Collection />} />
-                  <Route path="/admin" element={<Admin />} />
-                </Routes>
-              </main>
-              <Footer />
-            </div>
-            <AIAgent />
+            <AppContent />
           </BrowserRouter>
         </ProductProvider>
       </CategoryProvider>

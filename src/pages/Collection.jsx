@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useProducts } from "../context/ProductContext";
 import { useCategories } from "../context/CategoryContext";
 import ProductCard from "../components/ProductCard";
@@ -11,6 +11,11 @@ export default function Collection() {
   const [sortOrder, setSortOrder] = useState("None"); // None, LowToHigh, HighToLow
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [isPriceOpen, setIsPriceOpen] = useState(false);
+
+  // Scroll to top on page load
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const activeProducts = products.filter(p => p.isActive !== false);
 

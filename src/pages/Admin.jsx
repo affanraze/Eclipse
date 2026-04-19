@@ -537,10 +537,10 @@ export default function Admin() {
                             </div>
                           </div>
                           
-                          <div className="flex items-center space-x-2">
+                          <div className="flex items-center gap-2 flex-shrink-0">
                             <button
                               onClick={() => toggleProductStatus(p.id, p.isActive)}
-                              className={`flex items-center space-x-2 px-3 py-2 text-[10px] uppercase tracking-wider border transition-colors ${
+                              className={`flex items-center space-x-2 px-3 py-2 text-[10px] uppercase tracking-wider border transition-colors whitespace-nowrap ${
                                 isActive 
                                 ? 'bg-green-500/10 text-green-500 border-green-500/20 hover:bg-green-500/20' 
                                 : 'bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/20'
@@ -550,7 +550,7 @@ export default function Admin() {
                             </button>
                             <button
                               onClick={() => deleteProduct(p.id)}
-                              className="px-3 py-2 text-[10px] uppercase tracking-wider border transition-colors bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/20 flex items-center justify-center cursor-pointer"
+                              className="p-2 text-[10px] uppercase tracking-wider border transition-colors bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/20 flex items-center justify-center cursor-pointer flex-shrink-0"
                               title="Eradicate Artifact"
                             >
                               <Trash2 size={12}/>
